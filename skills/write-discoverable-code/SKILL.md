@@ -114,17 +114,28 @@ turns those errors off.
 
 ## Comments and strings
 
-### Write a one-line doc comment on every export
+### Write a doc comment on every export
 
-Say the one thing the signature cannot: units, time zone, who owns the data, what order
-results come in.
+Say what the signature cannot: units, time zone, who owns the data, what order results
+come in. Keep it short, often one sentence, but write it as a block, with `/**` and `*/`
+on their own lines.
+
+A one-line `/** ... */` is fine for short members, such as type fields, enum members,
+and constants, where a block would be taller than the code it describes.
 
 Use plain, spaced-out words, because people search in phrases. A search for
 "invoice total" does not match `computeInvoiceTotal`, but it matches this comment:
 
 ```ts
-/** Computes the invoice total in cents, including tax. */
+/**
+ * Computes the invoice total in cents, including tax.
+ */
 export function computeInvoiceTotal(invoice: Invoice): number {}
+
+interface Invoice {
+  /** Due date in UTC. */
+  dueAt: Date;
+}
 ```
 
 ### Write searchable strings in full
